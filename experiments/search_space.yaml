@@ -1,0 +1,32 @@
+# Pre-registered Phase B search space (TDD §15.2). LOCKED before Phase B.
+#
+# The sha256 of this file is stored in search_space.lock and pinned in tests/test_experiment.py.
+# `cfbm experiment` refuses to run if it changes. Only Wesley may change it
+# (scripts/relock_search_space.py), and a change counts as a logged search-space change.
+#
+# Filled-in values vs the TDD template:
+#   components.of = the four registered components (docs/decisions.md D2; resolves O1)
+#   budget        = TDD default of 60 trials (O6); agent may PROPOSE additions in
+#                   experiments/proposals.md, which Wesley approves before they run (O6).
+
+version: 1
+locked_on: 2026-12-15
+
+budget:
+  max_trials: 60                # counts every run incl. failed and rejected ones; phase_a_baseline excluded
+  agent_may_propose_additions: true
+
+models: [M0, M1, M2]
+
+hparams:
+  lambda:       {type: log, low: 1.0e-3, high: 1.0e+2}
+  half_life:    {type: choice, values: [2, 4, 8, .inf]}
+  norm:         {type: choice, values: [global, season, raw]}   # season only if eligible (§5.2): currently INELIGIBLE
+  margin_cap:   {type: choice, values: [21, 28, 35], models: [M2]}
+  gamma0:       {type: choice, values: [0, 0.5x, 1x, 2x]}        # multiples of the §6.4 default (0.25 logit / 2.5 pts)
+  lambda_gamma: {type: log, low: 1.0e-2, high: 1.0e+2}
+  components:   {type: subset, of: [off_idx, def_idx, coach_cfp, coach_titles], max_size: 6, models: [M1, M2]}
+
+flags:
+  rest_bye:    [false, true]
+  sigma_loo:   [false, true]    # M2 sigma from leave-one-game-out residuals (M2 only)

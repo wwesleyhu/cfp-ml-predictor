@@ -1,0 +1,79 @@
+# cfb-playoff-model configuration (TDD Draft v2). Paths are relative to this file.
+# Locked for Phase B (see AGENTS.md): experiments override hyperparameters through
+# `cfbm experiment --config <file>`, never by editing this file.
+
+project: cfb-playoff-model
+seed: 20261215
+
+seasons:
+  dev: [2014, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024]
+  holdout: [2015, 2020, 2025]     # TDD §7.5: drawn with default_rng(20261215); never redraw
+  current: 2026
+
+paths:
+  raw_dir: data/raw
+  holdout_dir: data/holdout       # read ONLY by src/cfbm/holdout.py (tested)
+  processed_dir: data/processed
+  outputs_dir: outputs
+  experiments_dir: experiments
+  bracket: data/raw/brackets/2026.yaml
+  # The spec frozen for Phase C. Phase A default; Wesley repoints it if a Phase B run is accepted.
+  frozen_spec: experiments/runs/phase_a_baseline/spec.json
+
+audit:
+  auc_warn_threshold: 0.90        # soft check: single-component in-sample AUC (direction-agnostic)
+  overrides:
+    # Hard check 1 (as_of_date < first CFP game of the season).
+    # ENABLED, deliberately and visibly. Every 2014-2025 rating in the dataset is an
+    # END-OF-SEASON SP+ final that already contains the playoff games (dataset warning 1),
+    # so as_of_date is honestly recorded as the title-game date and check 1 fails for every
+    # historical team. Without this override nothing can be fit. With it, every report header
+    # carries the warning, and all historical metrics must be read as OPTIMISTIC.
+    # Fix: re-score 2014-2025 from end-of-regular-season SP+ (dataset ML note, priority 1),
+    # then set this to false.
+    as_of_date_after_first_game:
+      enabled: true
+      reason: >-
+        2014-2025 index values come from end-of-season SP+ finals that include the CFP games
+        being predicted (dataset warning 1). Accepted for Phase A so the pipeline can be built
+        and compared against baselines; historical metrics are inflated. Re-score from
+        end-of-regular-season SP+ to remove.
+    # Hard check 3 (no component with outcome_informed: true).
+    outcome_informed:
+      enabled: false
+      reason: ""
+
+normalization:
+  season_min_pool: 12             # TDD §5.2: `season` z-scores need >= ~12 scored teams in every season
+
+models:
+  candidates: [M0, M1, M2]
+  complexity_order: [M0, M1, M2]  # "simpler" for the §7.4 tie-break means earlier in this list
+  gamma0_base: {logit: 0.25, points: 2.5}   # TDD §6.4
+  defaults:
+    # lambda_gamma = 1 / (2 * tau^2): a Gaussian prior on gamma with sd tau equal to gamma0_base
+    # (logit: tau = 0.25 -> 8.0; points: tau = 2.5 -> 0.08). See docs/decisions.md D8.
+    M0: {gamma0: 1x, lambda_gamma: 8.0, components: null}
+    M1: {gamma0: 1x, lambda_gamma: 8.0, components: [off_idx, def_idx]}
+    M2: {gamma0: 1x, lambda_gamma: 0.08, components: null}   # null = composite (Δs)
+  flags: {rest_bye: false, sigma_loo: false}
+
+cv:
+  grid:                           # TDD §7.3 default grid
+    lambda: {logspace: [-3, 2, 11]}
+    half_life: [2, 4, 8, .inf]
+    norm: [global, season, raw]   # `season` is dropped automatically while ineligible
+    margin_cap: [21, 28, 35]      # M2 only
+  ci_level: 0.90
+  ci_bootstrap_B: 10000
+
+calibration:
+  n_bins: 5
+  band_draws: 10000
+
+bootstrap:                        # TDD §8.4
+  B: 1000
+  quantiles: [0.05, 0.5, 0.95]
+
+mc_check:                         # TDD §8.5
+  N: 100000

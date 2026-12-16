@@ -1,0 +1,21 @@
+season,team_id,team_name,seed,off_idx,def_idx,coach_cfp,coach_titles,composite,as_of_date,in_playoff,source
+2015,clemson,Clemson,1,100.0,79.75,0.0,0.0,90.89,2016-01-11,True,F=C
+2015,alabama,Alabama,2,89.5,100.0,1.0,4.0,94.23,2016-01-11,True,F=C
+2015,michigan-state,Michigan State,3,84.5,71.25,0.0,0.0,78.54,2016-01-11,True,F
+2015,oklahoma,Oklahoma,4,99.5,74.5,0.0,1.0,88.25,2016-01-11,True,F=C
+2020,alabama,Alabama,1,,,5.0,6.0,,,True,C*
+2020,clemson,Clemson,2,,,5.0,2.0,,,True,missing
+2020,ohio-state,Ohio State,3,,,1.0,0.0,,,True,C*
+2020,notre-dame,Notre Dame,4,,,1.0,0.0,,,True,missing
+2025,indiana,Indiana,1,100.0,94.5,1.0,0.0,97.53,2026-01-19,True,E=C
+2025,ohio-state,Ohio State,2,92.0,100.0,4.0,1.0,95.6,2026-01-19,True,E=C
+2025,georgia,Georgia,3,90.5,82.25,4.0,2.0,86.79,2026-01-19,True,E=C
+2025,texas-tech,Texas Tech,4,96.25,88.5,0.0,0.0,92.76,2026-01-19,True,E
+2025,oregon,Oregon,5,94.75,85.5,1.0,0.0,90.59,2026-01-19,True,E
+2025,ole-miss,Ole Miss,6,99.0,73.5,0.0,0.0,87.53,2026-01-19,True,E
+2025,texas-am,Texas A&M,7,93.0,78.25,0.0,0.0,86.36,2026-01-19,True,E
+2025,oklahoma,Oklahoma,8,73.25,87.0,0.0,0.0,79.44,2026-01-19,True,E=C
+2025,alabama,Alabama,9,78.5,79.0,1.0,0.0,78.73,2026-01-19,True,E=C
+2025,miami,Miami,10,83.5,83.5,0.0,0.0,83.5,2026-01-19,True,E
+2025,tulane,Tulane,11,79.0,50.25,0.0,0.0,66.06,2026-01-19,True,E
+2025,james-madison,James Madison,12,85.25,65.75,0.0,0.0,76.48,2026-01-19,True,E

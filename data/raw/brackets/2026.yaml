@@ -1,0 +1,48 @@
+# 2026-27 College Football Playoff bracket (TDD §8.1 format).
+#
+# VERIFIED 2026-12-15 against the official pairings as published by The Lines,
+# "College Football Playoff Bracket 2026: First-Round Matchups, Schedule, Locations & Paths"
+# (published 2026-12-08), with seeds/byes cross-checked against NBC and FOX affiliate coverage.
+# Quote: "The Peach Bowl winner will face the Rose Bowl winner in the Orange Bowl" and
+# "the Fiesta Bowl winner faces the Cotton Bowl winner in the Sugar Bowl".
+# "All four first-round games will be played at the higher seed's home venue."
+# "The bracket does not reseed after the quarterfinals."
+# This closes TDD open item O4. Re-check before `cfbm predict` if anything changes.
+#
+# Home field (h) applies only to R1 nodes (TDD §8.2). QF onward is treated as neutral
+# (TDD assumption A3), even though No. 1 Georgia's quarterfinal is the Peach Bowl in
+# Atlanta: a known, documented simplification.
+
+season: 2026
+first_game_date: 2026-12-18   # used by audit hard check 1 for the current season
+
+teams:
+  1: georgia
+  2: utah
+  3: notre-dame
+  4: wake-forest
+  5: texas
+  6: tennessee
+  7: miami
+  8: byu
+  9: indiana
+  10: texas-tech
+  11: iowa
+  12: boise-state
+
+tree:
+  F:
+    SF1:   # Orange Bowl, Thu 2027-01-14, Hard Rock Stadium: Peach winner vs Rose winner
+      QF1: [seed_1, {R1: [seed_8, seed_9], home: seed_8}]    # Peach Bowl, Fri 2027-01-01, Atlanta
+      QF4: [seed_4, {R1: [seed_5, seed_12], home: seed_5}]   # Rose Bowl, Fri 2027-01-01, Pasadena
+    SF2:   # Sugar Bowl, Fri 2027-01-15, Caesars Superdome: Fiesta winner vs Cotton winner
+      QF2: [seed_2, {R1: [seed_7, seed_10], home: seed_7}]   # Fiesta Bowl, Wed 2026-12-30, Glendale
+      QF3: [seed_3, {R1: [seed_6, seed_11], home: seed_6}]   # Cotton Bowl, Fri 2027-01-01, Arlington
+
+# Informational only (not read by the engine). Node keys are the engine's resolved names.
+schedule:
+  QF1/R1: {date: 2026-12-18, site: "LaVell Edwards Stadium, Provo (BYU home)"}
+  QF3/R1: {date: 2026-12-19, site: "Neyland Stadium, Knoxville (Tennessee home)"}
+  QF4/R1: {date: 2026-12-19, site: "DKR-Texas Memorial Stadium, Austin (Texas home)"}
+  QF2/R1: {date: 2026-12-19, site: "Hard Rock Stadium, Miami Gardens (Miami home)"}
+  F: {date: 2027-01-25, site: "Allegiant Stadium, Las Vegas"}

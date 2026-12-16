@@ -1,0 +1,57 @@
+season,team_id,team_name,seed,off_idx,def_idx,coach_cfp,coach_titles,composite,as_of_date,in_playoff,source
+2014,alabama,Alabama,1,91.0,100.0,0.0,4.0,95.05,2015-01-12,True,F=C
+2014,oregon,Oregon,2,100.0,68.75,0.0,0.0,85.94,2015-01-12,True,F
+2014,florida-state,Florida State,3,92.25,79.5,0.0,1.0,86.51,2015-01-12,True,F
+2014,ohio-state,Ohio State,4,93.75,76.5,0.0,2.0,85.99,2015-01-12,True,F=C
+2016,alabama,Alabama,1,91.25,100.0,2.0,5.0,95.19,2017-01-09,True,F=C
+2016,clemson,Clemson,2,100.0,86.25,1.0,0.0,93.81,2017-01-09,True,F=C
+2016,ohio-state,Ohio State,3,80.25,84.0,1.0,3.0,81.94,2017-01-09,True,F=C
+2016,washington,Washington,4,91.75,86.75,0.0,0.0,89.5,2017-01-09,True,F=C
+2017,clemson,Clemson,1,66.75,93.25,2.0,1.0,78.68,2018-01-08,True,F=C
+2017,oklahoma,Oklahoma,2,100.0,53.5,0.0,0.0,79.08,2018-01-08,True,F=C
+2017,georgia,Georgia,3,74.5,75.5,0.0,0.0,74.95,2018-01-08,True,F=C
+2017,alabama,Alabama,4,72.25,100.0,3.0,5.0,84.74,2018-01-08,True,F=C
+2018,alabama,Alabama,1,92.25,96.0,4.0,6.0,93.94,2019-01-07,True,C
+2018,clemson,Clemson,2,72.5,100.0,3.0,1.0,84.88,2019-01-07,True,C
+2018,notre-dame,Notre Dame,3,51.5,95.25,0.0,0.0,71.19,2019-01-07,True,C
+2018,oklahoma,Oklahoma,4,100.0,56.5,1.0,0.0,80.43,2019-01-07,True,C
+2019,lsu,LSU,1,100.0,82.25,0.0,0.0,92.01,2020-01-13,True,E
+2019,ohio-state,Ohio State,2,88.75,100.0,0.0,0.0,93.81,2020-01-13,True,E=C
+2019,clemson,Clemson,3,86.5,90.0,4.0,2.0,88.08,2020-01-13,True,E=C
+2019,oklahoma,Oklahoma,4,93.0,64.25,2.0,0.0,80.06,2020-01-13,True,E=C
+2021,alabama,Alabama,1,98.75,86.75,6.0,7.0,93.35,2022-01-10,True,C
+2021,michigan,Michigan,2,87.75,86.25,0.0,0.0,87.08,2022-01-10,True,C
+2021,georgia,Georgia,3,100.0,100.0,1.0,0.0,100.0,2022-01-10,True,C
+2021,cincinnati,Cincinnati,4,90.25,86.0,0.0,0.0,88.34,2022-01-10,True,C
+2022,georgia,Georgia,1,80.25,100.0,2.0,1.0,89.14,2023-01-09,True,C
+2022,michigan,Michigan,2,82.25,90.25,1.0,0.0,85.85,2023-01-09,True,C
+2022,tcu,TCU,3,95.5,58.75,0.0,0.0,78.96,2023-01-09,True,C
+2022,ohio-state,Ohio State,4,100.0,70.0,2.0,0.0,86.5,2023-01-09,True,C
+2023,michigan,Michigan,1,90.75,100.0,2.0,0.0,94.91,2024-01-08,True,C
+2023,washington,Washington,2,100.0,56.25,0.0,0.0,80.31,2024-01-08,True,C
+2023,texas,Texas,3,97.5,73.75,0.0,0.0,86.81,2024-01-08,True,C
+2023,alabama,Alabama,4,91.25,79.0,7.0,7.0,85.74,2024-01-08,True,C
+2024,oregon,Oregon,1,100.0,82.25,0.0,0.0,92.01,2025-01-20,True,EW
+2024,georgia,Georgia,2,91.25,85.75,3.0,2.0,88.78,2025-01-20,True,C
+2024,boise-state,Boise State,3,86.25,62.5,0.0,0.0,75.56,2025-01-20,True,C
+2024,arizona-state,Arizona State,4,79.0,70.75,0.0,0.0,75.29,2025-01-20,True,C
+2024,texas,Texas,5,89.5,96.0,1.0,0.0,92.43,2025-01-20,True,C
+2024,penn-state,Penn State,6,91.75,90.25,0.0,0.0,91.08,2025-01-20,True,EW
+2024,notre-dame,Notre Dame,7,94.5,87.75,0.0,0.0,91.46,2025-01-20,True,C
+2024,ohio-state,Ohio State,8,96.75,100.0,3.0,0.0,98.21,2025-01-20,True,C=EW
+2024,tennessee,Tennessee,9,82.25,89.25,0.0,0.0,85.4,2025-01-20,True,C
+2024,indiana,Indiana,10,85.5,82.0,0.0,0.0,83.93,2025-01-20,True,C
+2024,smu,SMU,11,93.5,70.25,0.0,0.0,83.04,2025-01-20,True,C
+2024,clemson,Clemson,12,86.5,70.75,6.0,2.0,79.41,2025-01-20,True,C
+2026,georgia,Georgia,1,100.0,100.0,5.0,2.0,100.0,2026-12-06,True,U
+2026,utah,Utah,2,97.75,73.75,0.0,0.0,86.95,2026-12-06,True,U
+2026,notre-dame,Notre Dame,3,91.75,79.75,1.0,0.0,86.35,2026-12-06,True,U
+2026,wake-forest,Wake Forest,4,95.25,76.5,0.0,0.0,86.81,2026-12-06,True,U
+2026,texas,Texas,5,76.25,89.75,2.0,0.0,82.33,2026-12-06,True,U
+2026,tennessee,Tennessee,6,76.75,90.25,1.0,0.0,82.83,2026-12-06,True,U
+2026,miami,Miami,7,99.75,71.5,1.0,0.0,87.04,2026-12-06,True,U
+2026,byu,BYU,8,80.25,79.25,0.0,0.0,79.8,2026-12-06,True,U
+2026,indiana,Indiana,9,79.0,91.5,2.0,1.0,84.63,2026-12-06,True,U
+2026,texas-tech,Texas Tech,10,91.25,69.0,1.0,0.0,81.24,2026-12-06,True,U
+2026,iowa,Iowa,11,71.25,89.5,0.0,0.0,79.46,2026-12-06,True,U
+2026,boise-state,Boise State,12,91.75,53.5,1.0,0.0,74.54,2026-12-06,True,U

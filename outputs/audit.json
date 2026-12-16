@@ -1,0 +1,133 @@
+{
+  "checks": [
+    {
+      "details": [
+        "2014: 4/4 teams have as_of_date 2015-01-12 >= first game 2015-01-01",
+        "2016: 4/4 teams have as_of_date 2017-01-09 >= first game 2016-12-31",
+        "2017: 4/4 teams have as_of_date 2018-01-08 >= first game 2018-01-01",
+        "2018: 4/4 teams have as_of_date 2019-01-07 >= first game 2018-12-29",
+        "2019: 4/4 teams have as_of_date 2020-01-13 >= first game 2019-12-28",
+        "2021: 4/4 teams have as_of_date 2022-01-10 >= first game 2021-12-31",
+        "2022: 4/4 teams have as_of_date 2023-01-09 >= first game 2022-12-31",
+        "2023: 4/4 teams have as_of_date 2024-01-08 >= first game 2024-01-01",
+        "2024: 12/12 teams have as_of_date 2025-01-20 >= first game 2024-12-20"
+      ],
+      "hard": true,
+      "name": "[dev] 1. as_of_date < first CFP game date",
+      "result": "OVERRIDDEN"
+    },
+    {
+      "details": [],
+      "hard": true,
+      "name": "[dev] 2. components registered & available_pre_playoff",
+      "result": "PASS"
+    },
+    {
+      "details": [],
+      "hard": true,
+      "name": "[dev] 3. no outcome_informed component",
+      "result": "PASS"
+    },
+    {
+      "details": [
+        "off_idx: rubric frozen 2026-12-15, after the scoring date of 56/56 scored rows",
+        "def_idx: rubric frozen 2026-12-15, after the scoring date of 56/56 scored rows",
+        "coach_cfp: rubric frozen 2026-12-15, after the scoring date of 56/56 scored rows",
+        "coach_titles: rubric frozen 2026-12-15, after the scoring date of 56/56 scored rows"
+      ],
+      "hard": false,
+      "name": "[dev] soft: rubric frozen before scoring",
+      "result": "WARN"
+    },
+    {
+      "details": [],
+      "hard": false,
+      "name": "[dev] soft: single-component AUC < threshold",
+      "result": "PASS"
+    },
+    {
+      "details": [
+        "2015: 4/4 teams have as_of_date 2016-01-11 >= first game 2015-12-31",
+        "2025: 12/12 teams have as_of_date 2026-01-19 >= first game 2025-12-19",
+        "unscored (no composite; excluded from modelling): 2020 alabama, 2020 clemson, 2020 ohio-state, 2020 notre-dame"
+      ],
+      "hard": true,
+      "name": "[holdout] 1. as_of_date < first CFP game date",
+      "result": "OVERRIDDEN"
+    },
+    {
+      "details": [],
+      "hard": true,
+      "name": "[holdout] 2. components registered & available_pre_playoff",
+      "result": "PASS"
+    },
+    {
+      "details": [],
+      "hard": true,
+      "name": "[holdout] 3. no outcome_informed component",
+      "result": "PASS"
+    },
+    {
+      "details": [
+        "off_idx: rubric frozen 2026-12-15, after the scoring date of 16/16 scored rows",
+        "def_idx: rubric frozen 2026-12-15, after the scoring date of 16/16 scored rows",
+        "coach_cfp: rubric frozen 2026-12-15, after the scoring date of 16/16 scored rows",
+        "coach_titles: rubric frozen 2026-12-15, after the scoring date of 16/16 scored rows"
+      ],
+      "hard": false,
+      "name": "[holdout] soft: rubric frozen before scoring",
+      "result": "WARN"
+    }
+  ],
+  "info": {
+    "component_auc": {
+      "coach_cfp": {
+        "auc": 0.6004081632653061,
+        "n_games": 35,
+        "raw_auc": 0.6004081632653061
+      },
+      "coach_titles": {
+        "auc": 0.5089795918367347,
+        "n_games": 35,
+        "raw_auc": 0.4910204081632653
+      },
+      "composite": {
+        "auc": 0.84,
+        "n_games": 35,
+        "raw_auc": 0.84
+      },
+      "def_idx": {
+        "auc": 0.7836734693877551,
+        "n_games": 35,
+        "raw_auc": 0.7836734693877551
+      },
+      "off_idx": {
+        "auc": 0.6514285714285715,
+        "n_games": 35,
+        "raw_auc": 0.6514285714285715
+      }
+    }
+  },
+  "overrides_active": [
+    {
+      "n_affected": 60,
+      "name": "as_of_date_after_first_game",
+      "reason": "2014-2025 index values come from end-of-season SP+ finals that include the CFP games being predicted (dataset warning 1). Accepted for Phase A so the pipeline can be built and compared against baselines; historical metrics are inflated. Re-score from end-of-regular-season SP+ to remove."
+    }
+  ],
+  "provenance": {
+    "audit_overrides": [
+      "as_of_date_after_first_game"
+    ],
+    "audit_status": "PASS_WITH_OVERRIDES",
+    "code_version": "0.1.0",
+    "data_hash": "11f1992eeb68dff0",
+    "run_id": "audit-b8773c51a771"
+  },
+  "scope": "all",
+  "status": "PASS_WITH_OVERRIDES",
+  "warnings": [
+    "[dev] Rubric frozen after the scoring/as_of dates of historical rows: the index was designed with knowledge of those seasons' outcomes.",
+    "[holdout] Rubric frozen after the scoring/as_of dates of historical rows: the index was designed with knowledge of those seasons' outcomes."
+  ]
+}

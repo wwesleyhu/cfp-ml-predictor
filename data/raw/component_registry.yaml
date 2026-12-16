@@ -1,0 +1,62 @@
+# Component registry (TDD §3.1, used by the leakage audit §4).
+#
+# Every non-metadata column of team_scores.csv must appear here with
+# available_pre_playoff: true, otherwise `cfbm audit` fails (hard check 2).
+#
+# role:
+#   index   - part of the hand-built offense/defense index; feeds `composite`.
+#   context - pre-playoff context column (dataset §1: "Talent and coaching are separate
+#             columns, not added into w_idx"). Registered so M1/M2 may select it in the
+#             pre-registered component-subset search (TDD §15.2). Not used by default.
+#
+# Resolves TDD open item O1: K = 4 registered components (2 index + 2 context);
+# `composite` is a FIXED formula of the two index components (see `composite` below),
+# not scored separately. io.py checks the formula on every scored row.
+#
+# Excluded on purpose: talent_rk (247 Team Talent Composite). It is "n/a" for 2014 and "NA"
+# for most 2020+ teams, so it cannot be a component without imputation. See docs/decisions.md.
+
+components:
+  - name: off_idx
+    role: index
+    description: "Offense index = 100 - 2.5 * (best SP+ offense in that season's playoff field - team SP+ offense). Higher is better."
+    source: "Bill Connelly SP+ offense rating; per-row source code in team_scores.source (C, F, E, EW, U)"
+    available_pre_playoff: true
+    rubric_frozen_on: 2026-12-15
+    outcome_informed: false
+    notes: >-
+      The DEFINITION is not tuned on playoff results, so outcome_informed is false. The 2014-2025
+      VALUES, however, are end-of-season SP+ finals that already include the playoff games
+      (dataset warning 1). That leakage is recorded honestly through as_of_date (= title-game
+      date) and is caught by audit hard check 1. See config.yaml audit.overrides.
+
+  - name: def_idx
+    role: index
+    description: "Defense index = 100 - 2.5 * (team SP+ defense - best SP+ defense in field). Higher is better."
+    source: "Bill Connelly SP+ defense rating; per-row source code in team_scores.source"
+    available_pre_playoff: true
+    rubric_frozen_on: 2026-12-15
+    outcome_informed: false
+    notes: "Same leakage caveat as off_idx."
+
+  - name: coach_cfp
+    role: context
+    description: "Number of CFP appearances the playoff head coach had made BEFORE that season."
+    source: "Dataset §2 coach_cfp; recorded for the coach who actually coached the playoff games (dataset §9b)."
+    available_pre_playoff: true
+    rubric_frozen_on: 2026-12-15
+    outcome_informed: false
+
+  - name: coach_titles
+    role: context
+    description: "Number of major-college national titles the playoff head coach had won BEFORE that season."
+    source: "Dataset §2 coach_titles."
+    available_pre_playoff: true
+    rubric_frozen_on: 2026-12-15
+    outcome_informed: false
+
+composite:
+  name: composite
+  description: "w_idx: weighted offense/defense index (dataset §1). Offense weighted slightly more."
+  weights: {off_idx: 0.55, def_idx: 0.45}
+  tolerance: 0.006   # the dataset publishes 2-decimal values

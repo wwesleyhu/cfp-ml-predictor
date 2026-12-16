@@ -1,0 +1,24 @@
+#!/usr/bin/env python3
+"""Repo-local launcher for the `cfbm` CLI:  ./cfbm <command> [options]
+
+Why this exists: Python >= 3.13 ignores .pth files that carry the macOS `hidden` flag, and uv
+marks `.venv` hidden, so the editable install (`pip install -e .`) can silently stop working
+("No module named 'cfbm'"). This launcher puts ./src on sys.path itself and re-executes under
+./.venv/bin/python when that interpreter exists, so it works regardless of .pth handling.
+"""
+import os
+import pathlib
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent
+VENV = ROOT / ".venv"
+VENV_PY = VENV / "bin" / "python"
+
+if VENV_PY.exists() and pathlib.Path(sys.prefix).resolve() != VENV.resolve() \
+        and not os.environ.get("CFBM_NO_REEXEC"):
+    os.execv(str(VENV_PY), [str(VENV_PY), str(pathlib.Path(__file__).resolve()), *sys.argv[1:]])
+
+sys.path.insert(0, str(ROOT / "src"))
+from cfbm.cli import main  # noqa: E402
+
+sys.exit(main())

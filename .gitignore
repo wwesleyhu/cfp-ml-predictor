@@ -1,0 +1,14 @@
+# Environment
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Derived (rebuilt by `cfbm cv`)
+data/processed/
