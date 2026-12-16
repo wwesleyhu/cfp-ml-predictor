@@ -23,7 +23,7 @@ from pathlib import Path
 
 from .config import Config, load_config
 from .io import load_dev
-from .provenance import hash_files, make_run_id, provenance_block, read_json, sha256_bytes, write_json
+from .provenance import hash_files, make_run_id, provenance_block, read_json, sha256_bytes, write_json, repo_relative
 
 EXIT_OK, EXIT_ERR, EXIT_REJECTED, EXIT_REFUSED = 0, 1, 2, 3
 
@@ -161,7 +161,7 @@ def cmd_fit(cfg: Config, args) -> int:
             _say("audit FAILED: refusing to fit")
             return EXIT_ERR
         doc = fit_frozen(cfg, frozen, bundle, cfg.dev_seasons, "dev", audit,
-                         {"data_files": [str(p) for p in bundle.files]})
+                         {"data_files": [repo_relative(p, cfg.root) for p in bundle.files]})
         out = cfg.outputs_dir / "model_dev.json"
     else:
         from . import holdout
@@ -187,7 +187,7 @@ def cmd_fit(cfg: Config, args) -> int:
         info = {"scored": bool(ledger), "burned": holdout.burned(cfg),
                 "warning": (ledger[-1]["results"].get("failure_rule_warning") if ledger else None)}
         doc = fit_frozen(cfg, frozen, bundle, seasons, "all", audit,
-                         {"data_files": [str(p) for p in bundle.files], "holdout": info})
+                         {"data_files": [repo_relative(p, cfg.root) for p in bundle.files], "holdout": info})
         out = cfg.outputs_dir / "model.json"
     write_json(out, doc)
     p = doc["params"]

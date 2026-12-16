@@ -26,7 +26,7 @@ from .features import NormStats, build_model_table, fit_norm_stats, make_gameset
 from .io import DataBundle
 from .metrics import (calibration_slope_ci, diff_ci, log_loss_vec, reliability_table, summarize)
 from .models import HParams, ModelSpec, model_from_params
-from .provenance import hash_files, make_run_id, provenance_block, read_json, sha256_bytes
+from .provenance import hash_files, make_run_id, provenance_block, read_json, sha256_bytes, repo_relative
 
 
 class PipelineError(RuntimeError):
@@ -239,7 +239,7 @@ def fit_frozen(cfg: Config, frozen: dict, bundle: DataBundle, seasons: list[int]
         "provenance": provenance_block(run_id, dh, audit),
         "scope": scope,
         "spec": spec.to_dict(), "label": spec.label, "hparams": hp.to_dict(),
-        "spec_source": frozen["path"], "spec_hash": frozen["hash"],
+        "spec_source": repo_relative(frozen["path"], cfg.root), "spec_hash": frozen["hash"],
         "gamma0_base": dict(cfg.models["gamma0_base"]),
         "gamma0": hp.gamma0(spec, cfg.models["gamma0_base"]),
         "params": {k: v for k, v in model.params.items() if k != "n_iter"},

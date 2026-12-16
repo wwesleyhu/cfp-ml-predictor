@@ -121,7 +121,7 @@ def run_holdout(cfg: Config, model_dev_path: Path, burn: bool, audit) -> dict:
     res["failure_rule_warning"] = (None if res["S1b_no_worse_than_B1"] else
                                    "HOLDOUT LOG LOSS IS WORSE THAN THE SEED BASELINE B1. Per TDD §7.5 the model "
                                    "ships anyway with this warning; do NOT re-tune against the holdout.")
-    dh = hash_files([Path(f) for f in doc.get("data_files", [])] + holdout_files(cfg), cfg.root) \
+    dh = hash_files([cfg.root / f for f in doc.get("data_files", [])] + holdout_files(cfg), cfg.root) \
         if doc.get("data_files") else hash_files(holdout_files(cfg), cfg.root)
     entry = {
         "timestamp": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),

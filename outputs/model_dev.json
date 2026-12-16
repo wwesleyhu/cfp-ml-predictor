@@ -96,10 +96,10 @@
     "ds"
   ],
   "data_files": [
-    "/Users/wesley/Desktop/CFB ML Model/cfb-playoff-model/data/raw/team_scores.csv",
-    "/Users/wesley/Desktop/CFB ML Model/cfb-playoff-model/data/raw/games.csv",
-    "/Users/wesley/Desktop/CFB ML Model/cfb-playoff-model/data/raw/market_lines.csv",
-    "/Users/wesley/Desktop/CFB ML Model/cfb-playoff-model/data/raw/component_registry.yaml"
+    "data/raw/team_scores.csv",
+    "data/raw/games.csv",
+    "data/raw/market_lines.csv",
+    "data/raw/component_registry.yaml"
   ],
   "excluded_games": [],
   "gamma0": 0.25,
@@ -160,7 +160,7 @@
     "sigma_loo": false
   },
   "spec_hash": "6d0ab332fc2d7f93",
-  "spec_source": "/Users/wesley/Desktop/CFB ML Model/cfb-playoff-model/experiments/runs/phase_a_baseline/spec.json",
+  "spec_source": "experiments/runs/phase_a_baseline/spec.json",
   "train_seasons": [
     2014,
     2016,

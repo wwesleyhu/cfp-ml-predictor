@@ -130,13 +130,13 @@
     "ds"
   ],
   "data_files": [
-    "/Users/wesley/Desktop/CFB ML Model/cfb-playoff-model/data/raw/team_scores.csv",
-    "/Users/wesley/Desktop/CFB ML Model/cfb-playoff-model/data/raw/games.csv",
-    "/Users/wesley/Desktop/CFB ML Model/cfb-playoff-model/data/raw/market_lines.csv",
-    "/Users/wesley/Desktop/CFB ML Model/cfb-playoff-model/data/raw/component_registry.yaml",
-    "/Users/wesley/Desktop/CFB ML Model/cfb-playoff-model/data/holdout/team_scores.csv",
-    "/Users/wesley/Desktop/CFB ML Model/cfb-playoff-model/data/holdout/games.csv",
-    "/Users/wesley/Desktop/CFB ML Model/cfb-playoff-model/data/holdout/market_lines.csv"
+    "data/raw/team_scores.csv",
+    "data/raw/games.csv",
+    "data/raw/market_lines.csv",
+    "data/raw/component_registry.yaml",
+    "data/holdout/team_scores.csv",
+    "data/holdout/games.csv",
+    "data/holdout/market_lines.csv"
   ],
   "excluded_games": [
     "2020-SF-1",
@@ -208,7 +208,7 @@
     "sigma_loo": false
   },
   "spec_hash": "6d0ab332fc2d7f93",
-  "spec_source": "/Users/wesley/Desktop/CFB ML Model/cfb-playoff-model/experiments/runs/phase_a_baseline/spec.json",
+  "spec_source": "experiments/runs/phase_a_baseline/spec.json",
   "train_seasons": [
     2014,
     2015,

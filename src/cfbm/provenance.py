@@ -69,6 +69,12 @@ def sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def repo_relative(path, root: Path) -> str:
+    """Path as recorded in output files: relative to the repo, so no machine-specific folders leak."""
+    p = Path(path)
+    return p.relative_to(root).as_posix() if p.is_relative_to(root) else p.name
+
+
 def hash_files(paths: Iterable[Path], root: Path | None = None) -> str:
     """Hash of (relative name, bytes) for each file, order-independent. Missing files hash as absent."""
     h = hashlib.sha256()

@@ -79,7 +79,7 @@ Trials used: 28/60 (phase_a_baseline and refusals excluded)
 - **Post-hoc `grid_size = 1` optimism (`exp028`) and grid boundary hits (`M1`/`M2`):** `exp028` (`0.5113`) fixed `exp003`'s plain-LOSO winners (`lambda=1, half_life=4, norm=global`), turning `nested_loso` into plain LOSO (`selection_log_loss_optimistic = 0.5113`). Meanwhile `M1` pinned `lambda=100` under `raw` and `M2` pinned `lambda=0.001` under `raw` (`experiments/proposals.md`).
 
 ## Proposals
-See [proposals.md](file:///Users/wesley/Desktop/CFB%20ML%20Model/cfb-playoff-model/experiments/proposals.md) for five out-of-scope improvements (not run):
+See [proposals.md](proposals.md) for five out-of-scope improvements (not run):
 - **P1:** Pre-playoff SP+ re-scoring + extra non-playoff teams to enable `norm=season` (`D3`, `D23`).
 - **P2:** Scale-aware `lambda` / `lambda_gamma` bounds and separate index vs context regularization for `raw` / `M2`.
 - **P3:** Censored Tobit margin likelihood for `M2` (`docs/tdd.md` §6.3).

@@ -4,8 +4,9 @@ This model gives win probabilities for College Football Playoff games and bracke
 odds, built from Wesley's offense/defense team index (SP+-based, 2014–2026). The design is
 `docs/tdd.md` (TDD Draft v2).
 
-**Status (2026-12-15):** Phase A is complete (tag `phase-a`). Phase B (hyperparameter
-experiments) is next; see `HANDOFF.md`. Agents must read `AGENTS.md` first.
+**Status:** all four phases are complete (tags `phase-a` to `phase-d`). Phase B ran 28
+experiments and kept the Phase A model. The holdout has been scored once. `HANDOFF.md` and
+`AGENTS.md` record how the experiment phase was run.
 
 ## Setup
 
@@ -32,13 +33,19 @@ scripts/setup_env.sh                 # needs `uv`; creates .venv (Python 3.13) f
 Exit codes: 0 ok · 1 error or audit FAIL · 2 experiment config rejected · 3 refused (wrong order,
 holdout locked, budget exhausted, search space modified).
 
-## Phase A result
+## Results
 
 Nested leave-one-season-out over 9 dev seasons (35 games):
 
 - **M0** (logistic on Δcomposite) is chosen, with log loss **0.521** against 0.741 for the seed
   baseline (Δ −0.220, 90% CI [−0.352, −0.022]).
 - Calibration is inside the consistency bands in 5/5 bins.
+
+Holdout (2015 and 2025, 14 games, scored once): log loss **0.588** against 0.677 for the seed
+baseline (Δ −0.089, 90% CI [−0.275, +0.122], so the edge is not established).
+
+2026 prediction: Georgia to win the title, 0.67 [0.49, 0.87]. See
+`outputs/prediction_report.md`.
 
 Read every historical number as **optimistic**: the 2014–2025 ratings are end-of-season SP+
 (see `docs/leakage_protocol.md`). Details: `outputs/cv_report.md`, `outputs/model_card.md`.
