@@ -1,0 +1,6 @@
+run_name: m0-hl-inf
+model: M0
+hparams:
+  half_life: .inf
+flags: {rest_bye: false}
+notes: "H3: Fix half_life=.inf (no time decay; all dev seasons weighted equally)."

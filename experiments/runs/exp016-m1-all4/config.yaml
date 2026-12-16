@@ -1,0 +1,5 @@
+run_name: m1-all4
+model: M1
+components: [off_idx, def_idx, coach_cfp, coach_titles]
+flags: {rest_bye: false}
+notes: "H5: Test all four registered components together in M1."

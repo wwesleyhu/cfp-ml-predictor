@@ -1,0 +1,6 @@
+run_name: m0-hl-8
+model: M0
+hparams:
+  half_life: 8
+flags: {rest_bye: false}
+notes: "H3: Fix recency weighting half_life=8 seasons (Phase A final plain-LOSO choice)."

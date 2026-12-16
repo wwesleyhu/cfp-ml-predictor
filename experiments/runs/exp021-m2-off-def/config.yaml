@@ -1,0 +1,5 @@
+run_name: m2-off-def
+model: M2
+components: [off_idx, def_idx]
+flags: {rest_bye: false, sigma_loo: false}
+notes: "H6: Test M2 with separate offense and defense components [off_idx, def_idx]."

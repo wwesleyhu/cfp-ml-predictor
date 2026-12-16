@@ -1,0 +1,6 @@
+run_name: m2-cap-35
+model: M2
+hparams:
+  margin_cap: 35
+flags: {rest_bye: false, sigma_loo: false}
+notes: "H6: Test M2[composite] with fixed margin_cap=35 points (Phase A M2 plain-LOSO choice)."

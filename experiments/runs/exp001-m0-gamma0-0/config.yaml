@@ -1,0 +1,6 @@
+run_name: m0-gamma0-0
+model: M0
+hparams:
+  gamma0: 0
+flags: {rest_bye: false}
+notes: "H1: Test zero home-field prior mean (gamma0=0) vs Phase A default (1x = 0.25 logit)."

@@ -1,0 +1,4 @@
+run_name: m0-rest-bye
+model: M0
+flags: {rest_bye: true}
+notes: "H7: Test rest_bye=true on Phase A default M0 to isolate rest/bye effect vs baseline."

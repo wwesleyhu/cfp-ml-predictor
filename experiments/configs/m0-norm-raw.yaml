@@ -1,0 +1,6 @@
+run_name: m0-norm-raw
+model: M0
+hparams:
+  norm: raw
+flags: {rest_bye: false}
+notes: "H4: Fix norm=raw to test unscaled composite differences vs global z-scoring."

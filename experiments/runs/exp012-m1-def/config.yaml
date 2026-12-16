@@ -1,0 +1,5 @@
+run_name: m1-def
+model: M1
+components: [def_idx]
+flags: {rest_bye: false}
+notes: "H5: Test M1 with defense index alone (single-feature dev AUC 0.784 vs composite 0.840)."

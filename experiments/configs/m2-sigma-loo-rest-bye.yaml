@@ -1,0 +1,4 @@
+run_name: m2-sigma-loo-rest-bye
+model: M2
+flags: {rest_bye: true, sigma_loo: true}
+notes: "H7: Test rest_bye=true on best M2 so far (exp020-m2-sigma-loo)."

@@ -1,0 +1,6 @@
+run_name: m0-norm-global
+model: M0
+hparams:
+  norm: global
+flags: {rest_bye: false}
+notes: "H4: Fix norm=global (removes raw from inner search; Phase A inner folds always picked global)."

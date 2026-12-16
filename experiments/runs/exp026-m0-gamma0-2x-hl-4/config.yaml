@@ -1,0 +1,7 @@
+run_name: m0-gamma0-2x-hl-4
+model: M0
+hparams:
+  gamma0: 2x
+  half_life: 4
+flags: {rest_bye: false}
+notes: "Refinement around exp003 (beats A=True): fix half_life=4 (exp003 modal and plain-LOSO choice)."

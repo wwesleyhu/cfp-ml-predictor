@@ -1,0 +1,425 @@
+{
+  "final_hparams": {
+    "gamma0": "1x",
+    "half_life": 4.0,
+    "lambda": 0.001,
+    "lambda_gamma": 0.08,
+    "margin_cap": 28.0,
+    "norm": "raw"
+  },
+  "folds": [
+    {
+      "T": 2024,
+      "chosen": {
+        "gamma0": "1x",
+        "half_life": 2.0,
+        "lambda": 0.001,
+        "lambda_gamma": 0.08,
+        "margin_cap": 28.0,
+        "norm": "raw"
+      },
+      "held_out": 2014,
+      "inner_log_loss": 0.4395968612944828,
+      "norm_stats": {
+        "columns": [
+          "composite"
+        ],
+        "fit_seasons": [
+          2016,
+          2017,
+          2018,
+          2019,
+          2021,
+          2022,
+          2023,
+          2024
+        ],
+        "method": "raw",
+        "sd": {}
+      },
+      "train_seasons": [
+        2016,
+        2017,
+        2018,
+        2019,
+        2021,
+        2022,
+        2023,
+        2024
+      ]
+    },
+    {
+      "T": 2024,
+      "chosen": {
+        "gamma0": "1x",
+        "half_life": 4.0,
+        "lambda": 0.001,
+        "lambda_gamma": 0.08,
+        "margin_cap": 28.0,
+        "norm": "raw"
+      },
+      "held_out": 2016,
+      "inner_log_loss": 0.5131124958744024,
+      "norm_stats": {
+        "columns": [
+          "composite"
+        ],
+        "fit_seasons": [
+          2014,
+          2017,
+          2018,
+          2019,
+          2021,
+          2022,
+          2023,
+          2024
+        ],
+        "method": "raw",
+        "sd": {}
+      },
+      "train_seasons": [
+        2014,
+        2017,
+        2018,
+        2019,
+        2021,
+        2022,
+        2023,
+        2024
+      ]
+    },
+    {
+      "T": 2024,
+      "chosen": {
+        "gamma0": "1x",
+        "half_life": 4.0,
+        "lambda": 0.001,
+        "lambda_gamma": 0.08,
+        "margin_cap": 28.0,
+        "norm": "raw"
+      },
+      "held_out": 2017,
+      "inner_log_loss": 0.5019935653973873,
+      "norm_stats": {
+        "columns": [
+          "composite"
+        ],
+        "fit_seasons": [
+          2014,
+          2016,
+          2018,
+          2019,
+          2021,
+          2022,
+          2023,
+          2024
+        ],
+        "method": "raw",
+        "sd": {}
+      },
+      "train_seasons": [
+        2014,
+        2016,
+        2018,
+        2019,
+        2021,
+        2022,
+        2023,
+        2024
+      ]
+    },
+    {
+      "T": 2024,
+      "chosen": {
+        "gamma0": "1x",
+        "half_life": 2.0,
+        "lambda": 0.01,
+        "lambda_gamma": 0.08,
+        "margin_cap": 28.0,
+        "norm": "global"
+      },
+      "held_out": 2018,
+      "inner_log_loss": 0.476544323077645,
+      "norm_stats": {
+        "columns": [
+          "composite"
+        ],
+        "fit_seasons": [
+          2014,
+          2016,
+          2017,
+          2019,
+          2021,
+          2022,
+          2023,
+          2024
+        ],
+        "method": "global",
+        "sd": {
+          "composite": 6.364207762849822
+        }
+      },
+      "train_seasons": [
+        2014,
+        2016,
+        2017,
+        2019,
+        2021,
+        2022,
+        2023,
+        2024
+      ]
+    },
+    {
+      "T": 2024,
+      "chosen": {
+        "gamma0": "1x",
+        "half_life": 2.0,
+        "lambda": 0.001,
+        "lambda_gamma": 0.08,
+        "margin_cap": 28.0,
+        "norm": "raw"
+      },
+      "held_out": 2019,
+      "inner_log_loss": 0.49388880210138886,
+      "norm_stats": {
+        "columns": [
+          "composite"
+        ],
+        "fit_seasons": [
+          2014,
+          2016,
+          2017,
+          2018,
+          2021,
+          2022,
+          2023,
+          2024
+        ],
+        "method": "raw",
+        "sd": {}
+      },
+      "train_seasons": [
+        2014,
+        2016,
+        2017,
+        2018,
+        2021,
+        2022,
+        2023,
+        2024
+      ]
+    },
+    {
+      "T": 2024,
+      "chosen": {
+        "gamma0": "1x",
+        "half_life": 8.0,
+        "lambda": 0.001,
+        "lambda_gamma": 0.08,
+        "margin_cap": 28.0,
+        "norm": "raw"
+      },
+      "held_out": 2021,
+      "inner_log_loss": 0.5310326109572746,
+      "norm_stats": {
+        "columns": [
+          "composite"
+        ],
+        "fit_seasons": [
+          2014,
+          2016,
+          2017,
+          2018,
+          2019,
+          2022,
+          2023,
+          2024
+        ],
+        "method": "raw",
+        "sd": {}
+      },
+      "train_seasons": [
+        2014,
+        2016,
+        2017,
+        2018,
+        2019,
+        2022,
+        2023,
+        2024
+      ]
+    },
+    {
+      "T": 2024,
+      "chosen": {
+        "gamma0": "1x",
+        "half_life": 2.0,
+        "lambda": 0.001,
+        "lambda_gamma": 0.08,
+        "margin_cap": 28.0,
+        "norm": "raw"
+      },
+      "held_out": 2022,
+      "inner_log_loss": 0.4859251427492297,
+      "norm_stats": {
+        "columns": [
+          "composite"
+        ],
+        "fit_seasons": [
+          2014,
+          2016,
+          2017,
+          2018,
+          2019,
+          2021,
+          2023,
+          2024
+        ],
+        "method": "raw",
+        "sd": {}
+      },
+      "train_seasons": [
+        2014,
+        2016,
+        2017,
+        2018,
+        2019,
+        2021,
+        2023,
+        2024
+      ]
+    },
+    {
+      "T": 2024,
+      "chosen": {
+        "gamma0": "1x",
+        "half_life": 2.0,
+        "lambda": 0.001,
+        "lambda_gamma": 0.08,
+        "margin_cap": 28.0,
+        "norm": "raw"
+      },
+      "held_out": 2023,
+      "inner_log_loss": 0.49429420700541793,
+      "norm_stats": {
+        "columns": [
+          "composite"
+        ],
+        "fit_seasons": [
+          2014,
+          2016,
+          2017,
+          2018,
+          2019,
+          2021,
+          2022,
+          2024
+        ],
+        "method": "raw",
+        "sd": {}
+      },
+      "train_seasons": [
+        2014,
+        2016,
+        2017,
+        2018,
+        2019,
+        2021,
+        2022,
+        2024
+      ]
+    },
+    {
+      "T": 2023,
+      "chosen": {
+        "gamma0": "1x",
+        "half_life": 2.0,
+        "lambda": 3.1622776601683795,
+        "lambda_gamma": 0.08,
+        "margin_cap": 28.0,
+        "norm": "raw"
+      },
+      "held_out": 2024,
+      "inner_log_loss": 0.5919943396573952,
+      "norm_stats": {
+        "columns": [
+          "composite"
+        ],
+        "fit_seasons": [
+          2014,
+          2016,
+          2017,
+          2018,
+          2019,
+          2021,
+          2022,
+          2023
+        ],
+        "method": "raw",
+        "sd": {}
+      },
+      "train_seasons": [
+        2014,
+        2016,
+        2017,
+        2018,
+        2019,
+        2021,
+        2022,
+        2023
+      ]
+    }
+  ],
+  "grid_notes": [
+    "norm=season dropped: some season has < 12 scored teams (no in_playoff=False teams scored; TDD \u00a75.2, open item O2)"
+  ],
+  "grid_size": 88,
+  "label": "M2[\u0394s]",
+  "metrics": {
+    "accuracy": 0.7714285714285715,
+    "brier": 0.17985076333981587,
+    "log_loss": 0.538784095319082,
+    "n": 35
+  },
+  "provenance": {
+    "audit_overrides": [
+      "as_of_date_after_first_game"
+    ],
+    "audit_status": "PASS_WITH_OVERRIDES",
+    "code_version": "0.1.0",
+    "data_hash": "54a5f56c09a03b34",
+    "run_id": "exp018-m2-cap-28"
+  },
+  "selection_log_loss_optimistic": 0.5026826234562501,
+  "vs_b0": {
+    "B": 10000,
+    "excludes_zero": false,
+    "hi": 0.03744556808797931,
+    "level": 0.9,
+    "lo": -0.2764252205908862,
+    "mean": -0.1543630852408634,
+    "n": 35,
+    "n_seasons": 9
+  },
+  "vs_b1": {
+    "B": 10000,
+    "excludes_zero": false,
+    "hi": 0.022593867829594726,
+    "level": 0.9,
+    "lo": -0.35295622826088563,
+    "mean": -0.20212352211883555,
+    "n": 35,
+    "n_seasons": 9
+  },
+  "vs_phase_a": {
+    "B": 10000,
+    "excludes_zero": false,
+    "hi": 0.0465483996256009,
+    "level": 0.9,
+    "lo": -0.0018546966459754408,
+    "mean": 0.017557222906711856,
+    "n": 35,
+    "n_seasons": 9
+  }
+}

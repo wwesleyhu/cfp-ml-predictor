@@ -1,0 +1,9 @@
+run_name: m0-gamma0-2x-fixed
+model: M0
+hparams:
+  gamma0: 2x
+  half_life: 4
+  norm: global
+  lambda: 1.0
+flags: {rest_bye: false}
+notes: "Refinement around exp003 (beats A=True): fix exp003 final plain-LOSO hyperparameters (grid_size=1)."

@@ -1,0 +1,5 @@
+run_name: m1-off
+model: M1
+components: [off_idx]
+flags: {rest_bye: false}
+notes: "H5: Test M1 with offense index alone (single-feature dev AUC 0.651 vs composite 0.840)."

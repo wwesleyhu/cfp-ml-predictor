@@ -1,0 +1,6 @@
+run_name: m0-hl-4
+model: M0
+hparams:
+  half_life: 4
+flags: {rest_bye: false}
+notes: "H3: Fix recency weighting half_life=4 seasons (most common inner-fold choice in Phase A)."

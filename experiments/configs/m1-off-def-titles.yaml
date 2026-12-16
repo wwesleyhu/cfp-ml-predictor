@@ -1,0 +1,5 @@
+run_name: m1-off-def-titles
+model: M1
+components: [off_idx, def_idx, coach_titles]
+flags: {rest_bye: false}
+notes: "H5: Test whether coach_titles adds signal beyond [off_idx, def_idx]."

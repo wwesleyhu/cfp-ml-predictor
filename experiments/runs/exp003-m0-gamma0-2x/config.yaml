@@ -1,0 +1,6 @@
+run_name: m0-gamma0-2x
+model: M0
+hparams:
+  gamma0: 2x
+flags: {rest_bye: false}
+notes: "H1: Test doubled home-field prior mean (gamma0=2x = 0.50 logit) vs Phase A default (1x)."

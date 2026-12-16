@@ -1,0 +1,4 @@
+run_name: m2-sigma-loo
+model: M2
+flags: {rest_bye: false, sigma_loo: true}
+notes: "H6: Test M2[composite] with sigma_loo=true to avoid in-sample shrinkage of residual sigma."

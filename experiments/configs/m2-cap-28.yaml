@@ -1,0 +1,6 @@
+run_name: m2-cap-28
+model: M2
+hparams:
+  margin_cap: 28
+flags: {rest_bye: false, sigma_loo: false}
+notes: "H6: Test M2[composite] with fixed margin_cap=28 points (TDD middle cap)."

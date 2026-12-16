@@ -1,0 +1,6 @@
+run_name: m0-gamma0-2x-rest-bye
+model: M0
+hparams:
+  gamma0: 2x
+flags: {rest_bye: true}
+notes: "H7: Test rest_bye=true on best M0 so far (exp003-m0-gamma0-2x)."

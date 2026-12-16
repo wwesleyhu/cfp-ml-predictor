@@ -1,0 +1,7 @@
+run_name: m0-gamma0-2x-lgamma-80
+model: M0
+hparams:
+  gamma0: 2x
+  lambda_gamma: 80.0
+flags: {rest_bye: false}
+notes: "Refinement around exp003 (beats A=True): tighten prior strength lambda_gamma=80 around gamma0=2x."

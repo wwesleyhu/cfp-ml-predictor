@@ -1,0 +1,6 @@
+run_name: m0-lgamma-80
+model: M0
+hparams:
+  lambda_gamma: 80.0
+flags: {rest_bye: false}
+notes: "H2: Test 10x stronger home-field prior strength (lambda_gamma=80.0) vs Phase A default (8.0)."

@@ -1,0 +1,6 @@
+run_name: m0-hl-2
+model: M0
+hparams:
+  half_life: 2
+flags: {rest_bye: false}
+notes: "H3: Fix recency weighting half_life=2 seasons to test faster decay and reduced inner-CV variance."

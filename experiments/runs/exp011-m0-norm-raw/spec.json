@@ -1,0 +1,63 @@
+{
+  "grid": {
+    "gamma0": [
+      "1x"
+    ],
+    "half_life": [
+      2.0,
+      4.0,
+      8.0,
+      "inf"
+    ],
+    "lambda": [
+      0.001,
+      0.0031622776601683794,
+      0.01,
+      0.03162277660168379,
+      0.1,
+      0.31622776601683794,
+      1.0,
+      3.1622776601683795,
+      10.0,
+      31.622776601683793,
+      100.0
+    ],
+    "lambda_gamma": [
+      8.0
+    ],
+    "margin_cap": [
+      21.0,
+      28.0,
+      35.0
+    ],
+    "norm": [
+      "raw"
+    ]
+  },
+  "hparams": {
+    "gamma0": "1x",
+    "half_life": 8.0,
+    "lambda": 31.622776601683793,
+    "lambda_gamma": 8.0,
+    "margin_cap": null,
+    "norm": "raw"
+  },
+  "label": "M0[\u0394s]",
+  "provenance": {
+    "audit_overrides": [
+      "as_of_date_after_first_game"
+    ],
+    "audit_status": "PASS_WITH_OVERRIDES",
+    "code_version": "0.1.0",
+    "data_hash": "54a5f56c09a03b34",
+    "run_id": "exp011-m0-norm-raw"
+  },
+  "selection": "plain LOSO over all dev seasons with this run's grid (cv.select_hparams)",
+  "source_run": "exp011-m0-norm-raw",
+  "spec": {
+    "components": null,
+    "model": "M0",
+    "rest_bye": false,
+    "sigma_loo": false
+  }
+}
